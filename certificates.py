@@ -52,7 +52,7 @@ def _draw_certificate(c, width, height, name, date_str, location, certificate_nu
     # Subtitle
     c.setFillColor(GOLD)
     c.setFont('Lato', 12)
-    c.drawCentredString(width / 2, height - 3.15 * inch, 'NH EMS Week CPR Challenge 2026')
+    c.drawCentredString(width / 2, height - 3.15 * inch, 'Granite State CPR Challenge 2026')
 
     # "This certifies that"
     c.setFillColor(DARK_TEXT)
@@ -84,7 +84,7 @@ def _draw_certificate(c, width, height, name, date_str, location, certificate_nu
     c.drawCentredString(width / 2, height - 4.85 * inch,
                          'completed Hands-Only CPR awareness training')
     c.drawCentredString(width / 2, height - 5.1 * inch,
-                         'during the New Hampshire EMS Week CPR Challenge')
+                         'during the Granite State CPR Challenge')
 
     # Date and location
     c.setFont('Lato-Bold', 11)

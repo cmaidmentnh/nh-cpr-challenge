@@ -1,4 +1,4 @@
-"""Database models for NH CPR Challenge."""
+"""Database models for Granite State CPR Challenge."""
 
 from datetime import datetime
 from flask_sqlalchemy import SQLAlchemy

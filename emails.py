@@ -26,7 +26,7 @@ def send_email(to, subject, html_body, plain_body=None, attachments=None):
 
     attachments: optional list of (filename, bytes, mimetype) tuples.
     """
-    sender_name = os.getenv('SES_SENDER_NAME', 'NH CPR Challenge')
+    sender_name = os.getenv('SES_SENDER_NAME', 'Granite State CPR Challenge')
     sender_email = os.getenv('SES_SENDER_EMAIL', 'info@cprchallengenh.com')
 
     body = MIMEMultipart('alternative')
@@ -75,12 +75,12 @@ def _email_wrapper(html):
 <tr><td align="center">
 <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden;">
 <tr><td style="background:#1e3a5f;padding:24px;text-align:center;">
-<h1 style="color:#ffffff;margin:0;font-size:22px;">NH CPR Challenge</h1>
+<h1 style="color:#ffffff;margin:0;font-size:22px;">Granite State CPR Challenge</h1>
 <p style="color:#d4a843;margin:4px 0 0;font-size:14px;">EMS Week 2026 &middot; May 17&ndash;23</p>
 </td></tr>
 <tr><td style="padding:32px 24px;">{html}</td></tr>
 <tr><td style="background:#f8fafc;padding:16px 24px;text-align:center;font-size:12px;color:#64748b;">
-NH EMS Week CPR Challenge 2026<br>
+Granite State CPR Challenge 2026<br>
 A bipartisan initiative of the New Hampshire Executive Council
 </td></tr>
 </table>
@@ -135,7 +135,7 @@ def send_host_application_received(training):
     html = _email_wrapper(f"""
 <h2 style="color:#1e3a5f;margin-top:0;">Application Received</h2>
 <p>Hi {training.host_name},</p>
-<p>Thank you for applying to host a free Hands-Only CPR training through the NH CPR Challenge! We've received your application and will review it shortly.</p>
+<p>Thank you for applying to host a free Hands-Only CPR training through the Granite State CPR Challenge! We've received your application and will review it shortly.</p>
 <table style="width:100%;border-collapse:collapse;margin:16px 0;">
 <tr><td style="padding:8px;font-weight:bold;color:#1e3a5f;">Location</td>
 <td style="padding:8px;">{training.location_name}</td></tr>
@@ -156,7 +156,7 @@ def send_training_approved(training):
     html = _email_wrapper(f"""
 <h2 style="color:#1e3a5f;margin-top:0;">Your Training is Approved!</h2>
 <p>Hi {training.host_name},</p>
-<p>Great news! Your CPR training has been approved and is now listed on the NH CPR Challenge website.</p>
+<p>Great news! Your CPR training has been approved and is now listed on the Granite State CPR Challenge website.</p>
 <table style="width:100%;border-collapse:collapse;margin:16px 0;">
 <tr><td style="padding:8px;font-weight:bold;color:#1e3a5f;">Date</td>
 <td style="padding:8px;">{training.date.strftime('%A, %B %d, %Y')}</td></tr>
@@ -294,7 +294,7 @@ def send_rsvp_reminder(rsvp, training):
 <p>After attending, you'll receive a certificate of participation by email along with quick-reference PDFs on CPR and AED use.</p>
 <p>If you can no longer attend, please reply to this email so we can free up your spot.</p>
 <p>See you tomorrow!</p>
-<p>&mdash; NH CPR Challenge</p>
+<p>&mdash; Granite State CPR Challenge</p>
 """)
     return send_email(rsvp.email, f'Reminder: your CPR training is tomorrow at {training.location_name}', html)
 
@@ -323,7 +323,7 @@ def send_certificate_ready(rsvp, certificate):
     html = _email_wrapper(f"""
 <h2 style="color:#1e3a5f;margin-top:0;">Your Certificate is Ready!</h2>
 <p>Hi {rsvp.name},</p>
-<p>Thank you for participating in the NH CPR Challenge! <strong>Your certificate of participation is attached to this email as a PDF</strong> &mdash; you can open, print, or save it directly.</p>
+<p>Thank you for participating in the Granite State CPR Challenge! <strong>Your certificate of participation is attached to this email as a PDF</strong> &mdash; you can open, print, or save it directly.</p>
 <p><strong>Certificate #:</strong> {certificate.certificate_number}</p>
 <p>If you'd prefer to download it from the web instead, use the button below:</p>
 <p style="text-align:center;margin-top:24px;">
@@ -344,7 +344,7 @@ def send_certificate_ready(rsvp, certificate):
 <li><a href="https://www.nhcpr.com" style="color:#1e3a5f;"><strong>NH CPR</strong></a> &mdash; five NH training locations offering CPR and First Aid certification</li>
 <li>Your local fire department or EMS service &mdash; many offer community CPR classes</li>
 </ul>
-<p style="color:#64748b;font-size:13px;">Note: This certificate recognizes your participation in Hands-Only CPR awareness training. It is not an official CPR certification. The NH CPR Challenge is an initiative of the New Hampshire Executive Council and is not affiliated with NH CPR, LLC or any private CPR training company.</p>
+<p style="color:#64748b;font-size:13px;">Note: This certificate recognizes your participation in Hands-Only CPR awareness training. It is not an official CPR certification. The Granite State CPR Challenge is an initiative of the New Hampshire Executive Council and is not affiliated with NH CPR, LLC or any private CPR training company.</p>
 """)
     try:
         attachments = [_certificate_attachment(rsvp, certificate)]
@@ -374,7 +374,7 @@ def send_certificate_bundle(to_email, to_name, rsvps_with_certs, org_label=None)
     html = _email_wrapper(f"""
 <h2 style="color:#1e3a5f;margin-top:0;">Certificates{label}</h2>
 <p>Hi {to_name},</p>
-<p>Attached is a single PDF containing <strong>{count} participation certificate{'s' if count != 1 else ''}</strong> for your group's Hands-Only CPR training during the NH CPR Challenge. Each certificate is on its own page, ready to print and hand out.</p>
+<p>Attached is a single PDF containing <strong>{count} participation certificate{'s' if count != 1 else ''}</strong> for your group's Hands-Only CPR training during the Granite State CPR Challenge. Each certificate is on its own page, ready to print and hand out.</p>
 <p>We're sending these as an attachment because some workplace networks block the certificate download links. If anyone would still like their own copy by email, just let us know.</p>
 <p style="color:#64748b;font-size:13px;">Thank you for everything you did to make these trainings happen.</p>
 <p style="color:#64748b;font-size:13px;">Note: These certificates recognize participation in Hands-Only CPR awareness training. They are not official CPR certifications.</p>

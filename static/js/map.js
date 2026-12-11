@@ -1,5 +1,5 @@
 /**
- * Shared Leaflet map initialization for NH CPR Challenge.
+ * Shared Leaflet map initialization for Granite State CPR Challenge.
  */
 
 const DISTRICT_COLORS = {

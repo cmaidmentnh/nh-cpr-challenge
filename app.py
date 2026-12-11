@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""NH EMS Week CPR Challenge — Flask Application."""
+"""Granite State CPR Challenge — Flask Application."""
 
 import csv
 import logging
@@ -1318,7 +1318,7 @@ Sitemap: https://cprchallengenh.com/sitemap.xml"""
 
 @app.route('/llms.txt')
 def llms_txt():
-    content = """# NH CPR Challenge
+    content = """# Granite State CPR Challenge
 > cprchallengenh.com
 
 Free Hands-Only CPR awareness training across all five New Hampshire Executive Council districts during EMS Week 2026 (May 17-23).
@@ -1330,7 +1330,7 @@ Free Hands-Only CPR awareness training across all five New Hampshire Executive C
 - /about - About the initiative and the Executive Council's role
 
 ## About
-The NH CPR Challenge is a bipartisan initiative of the New Hampshire Executive Council. The goal is to train as many Granite Staters as possible in Hands-Only CPR during EMS Week. Training takes 15 minutes, requires no experience, and is completely free.
+The Granite State CPR Challenge is a bipartisan initiative of the New Hampshire Executive Council. The goal is to train as many Granite Staters as possible in Hands-Only CPR during EMS Week. Training takes 15 minutes, requires no experience, and is completely free.
 
 ## Key Facts
 - Hands-Only CPR has two steps: Call 911, then push hard and fast in the center of the chest
