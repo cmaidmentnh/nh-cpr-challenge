@@ -35,15 +35,6 @@ def _draw_certificate(c, width, height, name, date_str, location, certificate_nu
     if bg_path and os.path.exists(bg_path):
         c.drawImage(bg_path, 0, 0, width, height)
 
-    # NH state seal
-    seal_path = os.path.join(os.path.dirname(__file__), 'static', 'img', 'nh-seal.png')
-    seal_size = 1.15 * inch
-    if os.path.exists(seal_path):
-        c.drawImage(seal_path,
-                     width / 2 - seal_size / 2, height - 2.35 * inch,
-                     seal_size, seal_size,
-                     preserveAspectRatio=True, mask='auto')
-
     # Title
     c.setFillColor(NAVY)
     c.setFont('Times-Bold', 30)
