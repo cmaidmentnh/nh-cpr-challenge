@@ -25,6 +25,7 @@ from emails import (send_rsvp_confirmation, send_rsvp_notification_to_host,
                     send_training_cancelled_to_rsvp)
 from certificates import generate_certificate
 from geocode import geocode_address
+import form_guard
 
 load_dotenv()
 
@@ -53,6 +54,7 @@ app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 
 db.init_app(app)
 csrf = CSRFProtect(app)
+app.config['TURNSTILE_SITE_KEY'] = os.environ.get('TURNSTILE_SITE_KEY')
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -192,6 +194,10 @@ def trainings():
 @app.route('/host', methods=['GET', 'POST'])
 def host():
     if request.method == 'POST':
+        why = form_guard.check(request.form, 'host')
+        if why:
+            flash(why, 'error')
+            return redirect(url_for('host'))
         host_name = request.form.get('host_name', '').strip()[:200]
         host_email = request.form.get('host_email', '').strip()[:200]
         host_phone = request.form.get('host_phone', '').strip()[:20]
@@ -284,6 +290,10 @@ def rsvp(training_id):
         abort(404)
 
     if request.method == 'POST':
+        why = form_guard.check(request.form, 'rsvp')
+        if why:
+            flash(why, 'error')
+            return redirect(url_for('rsvp', training_id=training_id))
         email = request.form.get('email', '').strip().lower()[:200]
         name = request.form.get('name', '').strip()[:200]
         phone = request.form.get('phone', '').strip()[:20]
@@ -388,6 +398,10 @@ def leaderboard():
 
 @app.route('/subscribe', methods=['POST'])
 def subscribe():
+    why = form_guard.check(request.form, 'subscribe')
+    if why:
+        flash(why, 'error')
+        return redirect(request.referrer or url_for('trainings'))
     email = request.form.get('email', '').strip().lower()
     district = request.form.get('district', type=int)
 
