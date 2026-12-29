@@ -27,10 +27,7 @@ function createMap(elementId) {
         scrollWheelZoom: true,
     }).setView(NH_CENTER, NH_ZOOM);
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-        maxZoom: 18,
-    }).addTo(map);
+    basemap(map, { maxZoom: 18 });
 
     return map;
 }
