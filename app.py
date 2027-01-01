@@ -34,6 +34,9 @@ logger = logging.getLogger(__name__)
 
 app = Flask(__name__)
 
+# The former default is retained only to detect and disable existing default accounts.
+BLOCKED_DEFAULT_ADMIN_PASSWORD = 'changeme'
+
 # Session cookie hardening.
 #   SECURE   - never send the session cookie over an unencrypted connection.
 #              Flask's default is False, which means one plain http:// request,
@@ -848,7 +851,7 @@ def login():
         email = request.form.get('email', '').strip().lower()
         password = request.form.get('password', '')
         user = User.query.filter_by(email=email).first()
-        if user and user.is_active and user.check_password(password):
+        if user and user.is_active and not (user.role == 'admin' and password == BLOCKED_DEFAULT_ADMIN_PASSWORD) and user.check_password(password):
             login_user(user)
             # Auto-claim trainings by matching host email
             Training.query.filter_by(
@@ -1451,19 +1454,51 @@ def init_db():
             conn.execute(text('ALTER TABLE rsvps ADD COLUMN reminder_sent_at DATETIME'))
             conn.commit()
 
-    # Create default admin user if none exists
-    if not User.query.filter_by(role='admin').first():
-        admin = User(
-            email=os.getenv('ADMIN_EMAIL', 'admin@cprchallengenh.com'),
-            name='Admin',
-            role='admin',
-        )
-        admin.set_password(os.getenv('ADMIN_PASSWORD', 'changeme'))
-        db.session.add(admin)
-        db.session.commit()
+    # Never create an admin with a built-in password.
+    admin_password = os.getenv('ADMIN_PASSWORD', '')
+    admin_password_valid = bool(admin_password) and admin_password != BLOCKED_DEFAULT_ADMIN_PASSWORD
+    admins = User.query.filter_by(role='admin').all()
+    if not admins:
+        if admin_password_valid:
+            admin = User(
+                email=os.getenv('ADMIN_EMAIL', 'admin@cprchallengenh.com'),
+                name='Admin',
+                role='admin',
+            )
+            admin.set_password(admin_password)
+            db.session.add(admin)
+            db.session.commit()
+        else:
+            app.logger.warning('No admin account created. Set ADMIN_PASSWORD to a secure password and restart.')
+    else:
+        changed = False
+        for admin in admins:
+            if admin.password_hash and admin.check_password(BLOCKED_DEFAULT_ADMIN_PASSWORD):
+                if admin_password_valid:
+                    admin.set_password(admin_password)
+                    changed = True
+                else:
+                    app.logger.warning('Default admin password is disabled. Set ADMIN_PASSWORD and restart.')
+        if changed:
+            db.session.commit()
 
     if not get_setting('goal_target'):
         set_setting('goal_target', os.getenv('GOAL_TARGET', '1000'))
+
+
+@app.cli.command('reset-admin-password')
+def reset_admin_password():
+    """Reset the configured admin user's password from ADMIN_PASSWORD."""
+    admin_password = os.getenv('ADMIN_PASSWORD', '')
+    if not admin_password or admin_password == BLOCKED_DEFAULT_ADMIN_PASSWORD:
+        raise SystemExit('Set ADMIN_PASSWORD to a secure password first.')
+    email = os.getenv('ADMIN_EMAIL', 'admin@cprchallengenh.com').strip().lower()
+    admin = User.query.filter_by(email=email, role='admin').first()
+    if not admin:
+        raise SystemExit('Admin account not found. Check ADMIN_EMAIL.')
+    admin.set_password(admin_password)
+    db.session.commit()
+    print('Admin password reset.')
 
 
 with app.app_context():
