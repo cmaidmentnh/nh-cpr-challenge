@@ -54,6 +54,13 @@ app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 
 db.init_app(app)
 csrf = CSRFProtect(app)
+
+
+@app.context_processor
+def this_year():
+    return {'this_year': date.today().year}
+
+
 app.config['TURNSTILE_SITE_KEY'] = os.environ.get('TURNSTILE_SITE_KEY')
 
 login_manager = LoginManager()
